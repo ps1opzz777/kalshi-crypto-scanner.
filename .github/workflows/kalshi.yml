@@ -1,0 +1,117 @@
+# Kalshi paper monitor: PAPER TRADING AND ALERTS ONLY.
+# This workflow never places, signs or submits real orders; kalshi_monitor.py only sends GET requests.
+#
+# MUST be saved in your repository at:  .github/workflows/kalshi.yml
+name: Kalshi paper monitor
+
+on:
+  schedule:
+    # Every 5 minutes (GitHub's shortest allowed interval), starting at minute 2 to avoid the busy top of the hour.
+    - cron: "2-57/5 * * * *"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "What to run"
+        type: choice
+        default: scan
+        options:
+          - scan
+          - check-kalshi
+          - check-eloedge
+          - selftest
+
+permissions:
+  contents: write   # lets the bot save the CSV files back to this repository
+  issues: write     # lets the bot open an Issue when a paper alert fires
+
+concurrency:
+  group: kalshi-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    env:
+      MODE: ${{ inputs.mode || 'scan' }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install requirements
+        run: python -m pip install -r requirements.txt
+
+      - name: Offline self-test (mocked, no network)
+        run: python kalshi_monitor.py --mode selftest
+
+      - name: Live Kalshi check
+        if: ${{ env.MODE == 'check-kalshi' }}
+        shell: bash
+        run: |
+          set +e
+          python kalshi_monitor.py --mode check-kalshi 2>&1 | tee check_output.txt
+          code=${PIPESTATUS[0]}
+          { echo '### check-kalshi result'; echo '```'; cat check_output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+
+      - name: Live EloEdge check
+        if: ${{ env.MODE == 'check-eloedge' }}
+        shell: bash
+        env:
+          ELOEDGE_API_KEY: ${{ secrets.ELOEDGE_API_KEY }}
+        run: |
+          set +e
+          python kalshi_monitor.py --mode check-eloedge 2>&1 | tee check_output.txt
+          code=${PIPESTATUS[0]}
+          { echo '### check-eloedge result'; echo '```'; cat check_output.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit $code
+
+      - name: Paper scan
+        if: ${{ env.MODE == 'scan' }}
+        env:
+          ELOEDGE_API_KEY: ${{ secrets.ELOEDGE_API_KEY }}
+        run: python kalshi_monitor.py --mode scan
+
+      - name: Open an Issue for a new paper alert
+        if: ${{ !cancelled() && env.MODE == 'scan' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -s alert_title.txt ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$(cat alert_title.txt)" --body-file alert_body.md \
+              || echo "Could not create the Issue (are Issues enabled for this repository?)"
+          else
+            echo "No new paper alert this run."
+          fi
+
+      - name: Save results to the repository
+        if: ${{ !cancelled() && env.MODE == 'scan' }}
+        shell: bash
+        run: |
+          if [ ! -d data ]; then
+            echo "No data folder yet; nothing to save."
+            exit 0
+          fi
+          git config user.name "kalshi-paper-bot"
+          git config user.email "kalshi-paper-bot@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes to save."
+            exit 0
+          fi
+          git commit -m "data: paper monitor update $(date -u +%Y-%m-%dT%H:%MZ)"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin "$GITHUB_REF_NAME" && git push origin "HEAD:$GITHUB_REF_NAME"; then
+              echo "Saved results."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Could not save results after 3 attempts." >&2
+          exit 1
