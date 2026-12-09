@@ -1,4 +1,4 @@
-# Kalshi paper monitor: 2026-12-09 23:47 UTC
+# Kalshi paper monitor: 2026-12-09 23:48 UTC
 
 **PAPER ONLY. No real orders are ever placed.**
 
@@ -10,8 +10,8 @@
 
 | Asset | Market | Left | Strike | YES bid/ask | Model | Decision |
 |---|---|---|---|---|---|---|
-| BTC | KXBTC15M-26DEC091900-00 | 762s | 50556.82 | 0.59/0.6 | 0.636 (eloedge_api) | NO_TRADE: edge -0.024 below minimum 0.04 |
-| ETH | KXETH15M-26DEC091900-00 | 762s | 1513.85 | 0.58/0.59 | 0.621 (eloedge_api) | NO_TRADE: edge -0.029 below minimum 0.04 |
+| BTC | KXBTC15M-26DEC091900-00 | 687s | 50556.82 | 0.41/0.42 | 0.413 (eloedge_api) | NO_TRADE: edge -0.063 below minimum 0.04 |
+| ETH | KXETH15M-26DEC091900-00 | 687s | 1513.85 | 0.33/0.34 | 0.358 (eloedge_api) | NO_TRADE: edge -0.042 below minimum 0.04 |
 
 ## Paper trading record
 
