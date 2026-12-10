@@ -1,4 +1,4 @@
-# Kalshi paper monitor: 2026-12-10 22:05 UTC
+# Kalshi paper monitor: 2026-12-10 23:29 UTC
 
 **PAPER ONLY. No real orders are ever placed.**
 
@@ -10,13 +10,13 @@
 
 | Asset | Market | Left | Strike | YES bid/ask | Model | Decision |
 |---|---|---|---|---|---|---|
-| BTC | KXBTC15M-26DEC101715-15 | 584s | 47338.15 | 0.64/0.65 | 0.729 (eloedge_api) | NO_TRADE: edge +0.019 below minimum 0.04 |
-| ETH | KXETH15M-26DEC101715-15 | 584s | 1459.57 | 0.68/0.69 | 0.777 (eloedge_api) | NO_TRADE: edge +0.027 below minimum 0.04 |
+| BTC | KXBTC15M-26DEC101830-30 | 18s | 47201.44 | - | - | NO_TRADE: one side of the order book is empty |
+| ETH | KXETH15M-26DEC101830-30 | 18s | 1453.55 | - | - | NO_TRADE: one side of the order book is empty |
 
 ## Paper trading record
 
 - Open positions: 0
 - Settled: 0
-- Brier score, 35 scored predictions: model 0.1554 vs market midpoint 0.1527 (lower is better; samples overlap, so treat as rough)
+- Brier score, 37 scored predictions: model 0.1503 vs market midpoint 0.1505 (lower is better; samples overlap, so treat as rough)
 
 Small samples prove nothing. Expect noise until there are hundreds of settled trades.
