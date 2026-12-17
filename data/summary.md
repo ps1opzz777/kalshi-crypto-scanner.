@@ -1,4 +1,4 @@
-# Kalshi paper monitor: 2026-12-17 19:52 UTC
+# Kalshi paper monitor: 2026-12-17 20:24 UTC
 
 **PAPER ONLY. No real orders are ever placed.**
 
@@ -10,8 +10,8 @@
 
 | Asset | Market | Left | Strike | YES bid/ask | Model | Decision |
 |---|---|---|---|---|---|---|
-| BTC | KXBTC15M-26DEC171500-00 | 469s | 45919.16 | 0.11/0.12 | - | NO_TRADE: no model probability for this ticker (none supplied; nothing invented) |
-| ETH | KXETH15M-26DEC171500-00 | 469s | 1488.01 | 0.29/0.3 | - | NO_TRADE: no model probability for this ticker (none supplied; nothing invented) |
+| BTC | KXBTC15M-26DEC171530-30 | 356s | 45828.48 | 0.989/0.99 | - | NO_TRADE: no model probability for this ticker (none supplied; nothing invented) |
+| ETH | KXETH15M-26DEC171530-30 | 356s | 1490.35 | 0.82/0.83 | - | NO_TRADE: no model probability for this ticker (none supplied; nothing invented) |
 
 ## Paper trading record
 
