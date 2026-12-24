@@ -755,3 +755,5 @@ ts_utc,asset,series,discovery,ticker,close_time,secs_to_close,strike,yes_bid,yes
 2026-12-24T08:25:45+00:00,ETH,KXETH15M,discovered,,,,,,,,,,,,,,quadratic,1.0,,,,http_403: error,,1,,,,,,,,NO_TRADE,no open 15-minute market right now
 2026-12-24T09:16:30+00:00,BTC,KXBTC15M,discovered,,,,,,,,,,,,,,quadratic,1.0,,,,http_403: error,,1,,,,,,,,NO_TRADE,no open 15-minute market right now
 2026-12-24T09:16:30+00:00,ETH,KXETH15M,discovered,,,,,,,,,,,,,,quadratic,1.0,,,,http_403: error,,1,,,,,,,,NO_TRADE,no open 15-minute market right now
+2026-12-24T10:08:02+00:00,BTC,KXBTC15M,discovered,KXBTC15M-26DEC240515-15,2026-12-24T10:15:00Z,418,48201.7,0.42,5974.83,0.43,0.57,317.2,0.01,0.43,100,3512.61,quadratic,1.0,,,,http_403: error,,1,,,,,,,,NO_TRADE,no model probability for this ticker (none supplied; nothing invented)
+2026-12-24T10:08:02+00:00,ETH,KXETH15M,discovered,KXETH15M-26DEC240515-15,2026-12-24T10:15:00Z,418,1571.6,0.29,988.0,0.3,0.7,15.0,0.01,0.3,100,1700.9,quadratic,1.0,,,,http_403: error,,1,,,,,,,,NO_TRADE,no model probability for this ticker (none supplied; nothing invented)
